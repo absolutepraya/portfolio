@@ -87,16 +87,62 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Daffa Abhipraya Putra",
-        "url": "https://abhipraya.dev",
-        "jobTitle": "Software Engineer",
-        "email": "daffa@abhipraya.dev",
-        "knowsAbout": ["Software Engineering", "Artificial Intelligence", "DevOps", "Cloud Systems", "Machine Learning"],
-        "sameAs": [
-          "https://www.linkedin.com/in/daffaabhipraya/",
-          "https://github.com/absolutepraya",
-          "https://www.instagram.com/___abhipraya/"
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://abhipraya.dev/#person",
+            "name": "Daffa Abhipraya Putra",
+            "alternateName": ["Daffa Abhipraya", "Abhipraya", "absolutepraya"],
+            "url": "https://abhipraya.dev/",
+            "image": "https://abhipraya.dev/daffa-abhipraya-putra.webp",
+            "email": "daffa@abhipraya.dev",
+            "jobTitle": "Forward Deployed Engineer (AI)",
+            "description": "Software and AI engineer in Jakarta, Indonesia, building AI agents, fullstack apps, and cloud infrastructure end to end.",
+            "worksFor": { "@type": "Organization", "name": "Avanade", "url": "https://www.avanade.com/" },
+            "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universitas Indonesia", "url": "https://www.ui.ac.id/" },
+            "homeLocation": { "@type": "Place", "name": "Jakarta, Indonesia" },
+            "knowsAbout": ["AI Engineering", "AI Agents", "Retrieval-Augmented Generation", "Model Context Protocol", "Microsoft Azure", "Full-Stack Development", "Cloud Infrastructure", "DevOps"],
+            "hasCredential": [
+              { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: Azure AI Apps and Agents Developer Associate (AI-103)", "recognizedBy": { "@type": "Organization", "name": "Microsoft" } },
+              { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: AI Transformation Leader (AB-731)", "recognizedBy": { "@type": "Organization", "name": "Microsoft" } }
+            ],
+            "sameAs": [
+              "https://www.linkedin.com/in/daffaabhipraya/",
+              "https://github.com/absolutepraya",
+              "https://blog.abhipraya.dev/",
+              "https://www.instagram.com/___abhipraya/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://abhipraya.dev/#website",
+            "url": "https://abhipraya.dev/",
+            "name": "Daffa Abhipraya Putra",
+            "about": { "@id": "https://abhipraya.dev/#person" },
+            "publisher": { "@id": "https://abhipraya.dev/#person" }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Marka",
+            "description": "Self-hostable knowledge library with multi-format ingestion, AI features, and Model Context Protocol access.",
+            "codeRepository": "https://github.com/absolutepraya/marka",
+            "url": "https://marka.abhipraya.dev/",
+            "author": { "@id": "https://abhipraya.dev/#person" }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Mugi",
+            "description": "On-device upscaler for AI-generated images: a native macOS app and CLI that rebuilds detail at 4K and 8K on Apple Silicon.",
+            "codeRepository": "https://github.com/absolutepraya/mugi-upscale",
+            "author": { "@id": "https://abhipraya.dev/#person" }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Bursawatch",
+            "description": "Indonesian equity intelligence platform that filters market updates with AI and delivers source-linked news and swing trading ideas to Discord.",
+            "codeRepository": "https://github.com/absolutepraya/bursawatch-engine",
+            "author": { "@id": "https://abhipraya.dev/#person" }
+          }
         ]
       }
     </script>

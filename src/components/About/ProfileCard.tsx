@@ -239,7 +239,7 @@ const ProfileCard = () => {
               <div className='flex items-center space-x-4'>
                 <img
                   src={PFP}
-                  alt='Profile'
+                  alt='Daffa Abhipraya Putra'
                   className='h-20 w-20 shrink-0 rounded-xl object-cover grayscale transition duration-200 hover:grayscale-0 md:h-24 md:w-24'
                   draggable='false'
                 />

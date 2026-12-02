@@ -193,7 +193,7 @@ const ProjectBox = ({
             <img
               src={preview ? preview : NoImage}
               className='h-full w-full object-cover'
-              alt={`${title} preview`}
+              alt={`${title}, a project by Daffa Abhipraya Putra`}
             />
           )}
         </div>

@@ -17,7 +17,7 @@
   },
   "scripts": {
     "dev": "bun run vite",
-    "build": "bun run vite build && bun run scripts/prerender.js && bun run scripts/generate-redirects.js && bun run scripts/generate-markdown.js",
+    "build": "bun run vite build && bun run scripts/prerender.js && bun run scripts/generate-redirects.js && bun run scripts/generate-markdown.js && bun run scripts/generate-sitemap.js",
     "check": "bunx biome check --write --unsafe .",
     "format": "bunx biome format --write .",
     "format:check": "bunx biome format .",
