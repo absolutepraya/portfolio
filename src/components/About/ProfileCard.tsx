@@ -15,8 +15,8 @@ import {
   useRef,
   useState,
 } from 'react';
-import { profile } from '../../data/profile_data';
 import BlurFade from '../../blocks/Animations/BlurFade';
+import { profile } from '../../data/profile_data';
 
 const Dither = lazy(() => import('../../blocks/Animations/Dither'));
 
