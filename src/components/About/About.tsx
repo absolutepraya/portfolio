@@ -1,5 +1,8 @@
+import { profile } from '../../data/profile_data';
 import { SlideUpText } from '../slide-up-text';
 import ProfileCard from './ProfileCard';
+
+const workLinkClass = 'underline decoration-from-font underline-offset-4';
 
 const About = () => {
   return (
@@ -13,25 +16,31 @@ const About = () => {
         <ProfileCard />
 
         {/* RIGHT: Hero text */}
-        <div className='flex flex-col items-start justify-center'>
-          <SlideUpText
-            split='words'
-            delay={0.5}
-            stagger={0.06}
-            className='pb-1 text-left font-instrument text-4xl leading-[2.6rem] md:text-5xl md:leading-[3.2rem]'
-            animatedClass='text-customwhite'
-          >
-            I build software that thinks, scales, and ships.
-          </SlideUpText>
-          <SlideUpText
-            split='words'
-            delay={1}
-            stagger={0.04}
-            className='mt-3 max-w-200 text-left text-sm opacity-90 md:mt-4 md:text-lg'
-          >
-            Full-stack apps, AI agents, and cloud infrastructure. I build from
-            prototype to deployment, and I&apos;ve won hackathons doing it.
-          </SlideUpText>
+        <div className='min-w-0 text-left'>
+          <h1 className='pb-1 font-instrument text-4xl leading-[2.6rem] md:text-5xl md:leading-[3.2rem]'>
+            <SlideUpText split='words' delay={0.5} stagger={0.06}>
+              {profile.name}
+            </SlideUpText>
+          </h1>
+          <p className='mt-3 text-sm opacity-90 md:mt-4 md:text-lg'>
+            I&apos;m a {profile.jobTitle} at {profile.employer}.{' '}
+            {profile.summary}
+          </p>
+          <p className='mt-2 text-sm opacity-90 md:text-lg'>
+            See my work on{' '}
+            <a className={workLinkClass} href={profile.work.marka}>
+              Marka
+            </a>{' '}
+            and{' '}
+            <a className={workLinkClass} href={profile.work.mugi}>
+              Mugi
+            </a>
+            , and how my team won the{' '}
+            <a className={workLinkClass} href={profile.work.govAi}>
+              2024 GovAI Hackathon
+            </a>
+            .
+          </p>
         </div>
       </div>
     </section>

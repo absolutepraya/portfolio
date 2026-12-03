@@ -80,7 +80,11 @@ describe('renderMarkdown', () => {
   });
 
   test('starts with the portfolio heading and canonical URL', () => {
-    expect(markdown.startsWith('# Daffa Abhipraya')).toBe(true);
+    expect(markdown.startsWith('# Daffa Abhipraya Putra\n')).toBe(true);
+    expect(markdown).toContain(
+      'Forward Deployed Engineer (AI) Intern at Avanade',
+    );
+    expect(markdown).toContain('[Mugi](https://mugi.abhipraya.dev/)');
     expect(markdown).toContain('Canonical URL: https://abhipraya.dev/');
   });
 
