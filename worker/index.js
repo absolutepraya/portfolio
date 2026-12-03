@@ -4,6 +4,10 @@ import {
   prefersMarkdown,
 } from './negotiate.js';
 
+// Google Search Console verification files must answer 200 at their exact .html URL, but
+// Workers Static Assets redirects "/name.html" to "/name". Fetch the extensionless asset instead.
+const GOOGLE_VERIFICATION_PATH = /^\/(google[0-9a-f]{16})\.html$/;
+
 // Serves the static build and answers "Accept: text/markdown" with the generated index.md.
 export default {
   async fetch(request, env) {
@@ -32,6 +36,21 @@ export default {
             headers,
           });
         }
+      }
+    }
+
+    if (readOnly) {
+      const verification = GOOGLE_VERIFICATION_PATH.exec(
+        new URL(request.url).pathname,
+      );
+      if (verification) {
+        const assetUrl = new URL(request.url);
+        assetUrl.pathname = `/${verification[1]}`;
+        assetUrl.search = '';
+        const asset = await env.ASSETS.fetch(
+          new Request(assetUrl, { method: request.method }),
+        );
+        return asset.ok ? asset : env.ASSETS.fetch(request);
       }
     }
 
