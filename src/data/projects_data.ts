@@ -101,7 +101,7 @@ const projectsData: Project[] = [
     subtitle:
       "Built Mugi, the upscaler for your AI-generated images. Image generators often return soft, low-resolution pictures, so Mugi enlarges them, and ordinary photos too, to 4K or 8K and rebuilds the fine detail entirely on your Mac, with nothing uploaded. A native SwiftUI app drives a local Python engine that runs [SeedVR2](https://github.com/ByteDance-Seed/SeedVR), DRCT-L, HAT-L, and Real-ESRGAN on the Mac's GPU, with side-by-side model comparison and a built-in updater that verifies every download before installing.",
     stacks: ['swift', 'python', 'pytorch'],
-    url: '',
+    url: 'https://mugi.abhipraya.dev/',
     github: 'https://github.com/absolutepraya/mugi-upscale',
   },
   {
