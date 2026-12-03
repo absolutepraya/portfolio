@@ -188,6 +188,17 @@ assert(
   'Unknown paths do not serve the 404 page',
 );
 await assertResponse('/llms.txt', 404, 'text/html');
+const googleVerification = await assertResponse(
+  '/google655b47e757d9ba22.html',
+  200,
+  'text/html',
+);
+assert(
+  (await googleVerification.text()).includes(
+    'google-site-verification: google655b47e757d9ba22.html',
+  ),
+  'Google Search Console verification file is missing or redirected',
+);
 await assertResponse('/.well-known/mcp/server-card.json', 404, 'text/html');
 
 await assertResponse('/robots.txt', 200, 'text/plain');
