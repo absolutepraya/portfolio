@@ -20,11 +20,12 @@ import COMPFEST from '../assets/orgs/compfest.webp';
 import Fasilkom from '../assets/orgs/fasilkom.svg';
 import RISTEK from '../assets/orgs/ristek.svg';
 import SobatBisnis from '../assets/orgs/sobatbisnis.jpeg';
+import { profile } from './profile_data';
 
 const experienceData: Experience[] = [
   {
-    title: 'Forward Deployed Engineer (AI) Intern',
-    org: 'Avanade',
+    title: profile.jobTitle,
+    org: profile.employer,
     url: 'https://www.avanade.com/',
     logo: Avanade,
     date: '03/2026 - Present',

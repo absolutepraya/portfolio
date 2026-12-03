@@ -15,7 +15,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import PFP from '../../assets/creds/pfp.webp';
+import { profile } from '../../data/profile_data';
 import BlurFade from '../../blocks/Animations/BlurFade';
 
 const Dither = lazy(() => import('../../blocks/Animations/Dither'));
@@ -238,13 +238,15 @@ const ProfileCard = () => {
               {/* Top: PFP + Name/Title */}
               <div className='flex items-center space-x-4'>
                 <img
-                  src={PFP}
-                  alt='Daffa Abhipraya Putra'
+                  src={profile.headshot}
+                  alt={profile.name}
+                  width={800}
+                  height={800}
                   className='h-20 w-20 shrink-0 rounded-xl object-cover grayscale transition duration-200 hover:grayscale-0 md:h-24 md:w-24'
                   draggable='false'
                 />
                 <div>
-                  <h3
+                  <span
                     className='inline-block font-bold font-instrument text-[3rem] text-transparent leading-[1.1] md:text-[3.75rem]'
                     style={{
                       backgroundImage:
@@ -254,7 +256,7 @@ const ProfileCard = () => {
                     }}
                   >
                     Daffa Abhipraya
-                  </h3>
+                  </span>
                   <p className='mt-1.5 whitespace-nowrap font-inter text-[0.9375rem] text-white tracking-normal md:text-[1.1875rem]'>
                     AI Engineer, 6x Hackathon Winner
                   </p>

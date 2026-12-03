@@ -1,31 +1,28 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { profile } from '../src/data/profile_data.ts';
 
 const ROOT = join(import.meta.dirname, '..');
 const DIST_DIR = join(ROOT, 'dist');
 const SITE = 'https://abhipraya.dev';
 
-const profile = {
-  name: 'Daffa Abhipraya',
-  tagline: 'I build software that thinks, scales, and ships.',
-  summary:
-    "Full-stack apps, AI agents, and cloud infrastructure. I build from prototype to deployment, and I've won hackathons doing it.",
-  links: [
-    ['LinkedIn', 'https://linkedin.com/in/daffaabhipraya'],
-    ['GitHub', 'https://github.com/absolutepraya'],
-    ['Blog', 'https://blog.abhipraya.dev'],
-  ],
-};
+const links = [
+  ['LinkedIn', 'https://linkedin.com/in/daffaabhipraya'],
+  ['GitHub', 'https://github.com/absolutepraya'],
+  ['Blog', 'https://blog.abhipraya.dev'],
+];
 
 export function renderMarkdown({ experience, projects, achievements }) {
   const lines = [
     `# ${profile.name}`,
     '',
-    `> ${profile.tagline} ${profile.summary}`,
+    `I'm a ${profile.jobTitle} at ${profile.employer}. ${profile.summary}`,
+    '',
+    `See my work on [Marka](${profile.work.marka}) and [Mugi](${profile.work.mugi}), and how my team won the [2024 GovAI Hackathon](${profile.work.govAi}).`,
     '',
     `Canonical URL: ${SITE}/`,
     '',
-    ...profile.links.map(([label, href]) => `- [${label}](${href})`),
+    ...links.map(([label, href]) => `- [${label}](${href})`),
     '',
     '## Experience',
     '',
@@ -74,7 +71,7 @@ export function renderMarkdown({ experience, projects, achievements }) {
   lines.push(
     '## Writing',
     '',
-    `Posts on software, systems, and self-hosting live on the [blog](${profile.links[2][1]}).`,
+    `Posts on software, systems, and self-hosting live on the [blog](${links[2][1]}).`,
     '',
   );
 
